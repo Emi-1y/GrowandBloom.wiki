@@ -1,4 +1,4 @@
-# Laravel Plant Manager — Code Style Guide
+
 
 ## Style Guide
 **Objective**

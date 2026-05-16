@@ -1,21 +1,21 @@
 # Laravel Plant Manager — Code Style Guide
 
 ## Style Guide
-Objective
+**Objective**
 
 To ensure consistency and maintain a clean and organized codebase throughout the project, Laravel Pint will be used as the official code formatting tool.
 
 Laravel Pint is Laravel’s formatter based on PHP-CS-Fixer, designed to automatically apply coding style conventions across the project. Its use helps standardize aspects such as:
 
-Indentation
-Whitespace
-Line spacing
-File formatting
-General code organization
+- Indentation
+- Whitespace
+- Line spacing
+- File formatting
+- General code organization
 
 Using Laravel Pint allows all team members to follow the same formatting conventions, reducing style inconsistencies and improving code readability and maintenance.
 
-Installation
+**Installation**
 
 If Laravel Pint is not installed in the project, run the following command:
 

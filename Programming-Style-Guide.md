@@ -1,172 +1,40 @@
 # Laravel Plant Manager — Code Style Guide
 
-## Overview
+## Style Guide
+Objective
 
-**Project:** Grow & Bloom   
-**Stack:** Laravel · PHP · Blade  
-**Purpose:** Define coding style, naming conventions, formatting rules, and readability standards.
-**Language:** English
+To ensure consistency and maintain a clean and organized codebase throughout the project, Laravel Pint will be used as the official code formatting tool.
 
-This guide defines **how code must be written**, not architectural decisions.
+Laravel Pint is Laravel’s formatter based on PHP-CS-Fixer, designed to automatically apply coding style conventions across the project. Its use helps standardize aspects such as:
 
-## 1. Naming Conventions
+Indentation
+Whitespace
+Line spacing
+File formatting
+General code organization
 
-## Rules
+Using Laravel Pint allows all team members to follow the same formatting conventions, reducing style inconsistencies and improving code readability and maintenance.
 
-| Element | Convention | Example |
-|--------|-----------|--------|
-| Classes | PascalCase | `PlantController`, `Plant` |
-| Methods | camelCase | `getName`, `setPrice` |
-| Variables | snake_case | `$view_data`, `$plant_list` |
-| Database | snake_case | `created_at`, `image_url` |
-| Views | snake_case | `plant_list.blade.php` |
-| Routes | dot notation | `plant.index` |
+Installation
 
-#### Correct
+If Laravel Pint is not installed in the project, run the following command:
 
-```php
-class PlantController extends Controller
-{
-    public function getFeaturedPlants(int $limit): Collection
-    {
-        $featured_plants = Plant::all();
+composer require laravel/pint --dev
+Code Formatting and Validation
 
-        return $featured_plants;
-    }
-}
-```
-#### Incorrect
-```
-class plantcontroller extends Controller
-{
-    public function get_featured_plants($limit)
-    {
-        $FeaturedPlants = Plant::all();
+Before pushing any new changes to the repository, developers must run Laravel Pint on every modified or newly created file to verify compliance with the project’s style standards.
 
-        return $FeaturedPlants;
-    }
-}
-```
+To automatically format a specific file:
 
-## 2. Type
-- All functions must have parameter and return types.
+./vendor/bin/pint path/to/file
 
-#### Correct
-```
-public function show(int $id): View
-{
-    return view('plants.show');
-}
-```
-#### Incorrect
-```
-public function show($id)
-{
-    return view('plants.show');
-}
-```
+On Windows systems, the following alternative command can be used:
 
-## 3. Brace placement
-- Classes -> next line
-- Methods -> next line
-- Conditionals -> same line
+vendor\bin\pint path\to\file
 
-#### Correct
-```
-class PlantController extends Controller
-{
-    public function store(Request $request): RedirectResponse
-    {
-        if ($request->has('name')) {
-            return redirect()->route('plant.index');
-        }
+If only validation is required without applying automatic changes, run:
 
-        return redirect()->route('plant.create');
-    }
-}
-```
-#### Incorrect
-```
-class PlantController extends Controller {
-    public function store(Request $request): RedirectResponse {
-        if ($request->has('name'))
-            return redirect()->route('plant.index');
-    }
-}
-```
+./vendor/bin/pint path/to/file --test
 
-## 4. Code Spacing
-- Separate logical blocks
-- One blank line before return 
-- Avoid excessive empty lines
-
-#### Correct
-```
-public function index(): View
-{
-    $view_data = [];
-    $view_data['plants'] = Plant::all();
-
-    return view('plants.index')->with('viewData', $view_data);
-}
-```
-#### Incorrect
-```
-public function index(): View
-{
-
-
-    $view_data = [];
-
-    return view('plants.index')->with('viewData', $view_data);
-}
-```
-
-## 5. Single quotes preferred 
-#### Correct
-```
-$title = 'Plant List';
-$route = 'plant.index';
-```
-#### Incorrect
-```
-$title = "Plant List";
-```
-
-## 6. Imports
-- Use 'use' at the top of the code
-
-#### Correct
-```
-use App\Models\Plant;
-use Illuminate\Http\Request;
-```
-#### Incorrect
-```
-$plant = \App\Models\Plant::find(1);
-```
-
-## 7. Blade formatting 
-- No raw PHP (use layouts)
-- Let the code breathe
-
-#### Correct
-```
-@extends('layouts.app')
-
-@section('content')
-  <h1>{{ $viewData['title'] }}</h1>
-
-  @foreach ($viewData['plants'] as $plant)
-    <p>{{ $plant->getName() }}</p>
-  @endforeach
-@endsection
-```
-#### Incorrect
-```
-@extends('layouts.app')
-
-@section('content')
-    <h1>{{ $viewData['title'] }}</h1>
-@endsection
-```
+Laravel Pint is responsible only for maintaining code formatting consistency within the project. Decisions related to architecture, naming conventions, MVC structure, routes, and general project organization are defined separately in the programming guidelines.
+For additional information about configuration and usage, refer to the official Laravel Pint documentation: [Laravel Pint Documentation](https://laravel.com/docs/12.x/pint)

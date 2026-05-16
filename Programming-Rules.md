@@ -132,7 +132,7 @@ $name = $plant->name;
 $plant->price = 25.50;
 ```
 
-### RF09 — Validation belongs in Form RequestsRF09 — Validation belongs in Form Requests
+### RF09 — Validation belongs in Form Requests
 There should be no validation in the controller or the model. All validation must be in its own FormRequest class, one for each write operation.
 
 #### Correct

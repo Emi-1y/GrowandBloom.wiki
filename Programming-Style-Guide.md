@@ -18,20 +18,21 @@ Using Laravel Pint allows all team members to follow the same formatting convent
 **Installation**
 
 If Laravel Pint is not installed in the project, run the following command:
-
+```bash
 composer require laravel/pint --dev
+```
 Code Formatting and Validation
 
 Before pushing any new changes to the repository, developers must run Laravel Pint on every modified or newly created file to verify compliance with the project’s style standards.
 
 To automatically format a specific file:
-
+```bash
 ./vendor/bin/pint path/to/file
-
+```
 On Windows systems, the following alternative command can be used:
-
+```bash
 vendor\bin\pint path\to\file
-
+```
 If only validation is required without applying automatic changes, run:
 
 ./vendor/bin/pint path/to/file --test

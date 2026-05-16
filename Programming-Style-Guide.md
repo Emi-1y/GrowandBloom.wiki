@@ -34,8 +34,8 @@ On Windows systems, the following alternative command can be used:
 vendor\bin\pint path\to\file
 ```
 If only validation is required without applying automatic changes, run:
-
+```bash
 ./vendor/bin/pint path/to/file --test
-
+```
 Laravel Pint is responsible only for maintaining code formatting consistency within the project. Decisions related to architecture, naming conventions, MVC structure, routes, and general project organization are defined separately in the programming guidelines.
 For additional information about configuration and usage, refer to the official Laravel Pint documentation: [Laravel Pint Documentation](https://laravel.com/docs/12.x/pint)

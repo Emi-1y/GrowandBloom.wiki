@@ -132,43 +132,54 @@ $name = $plant->name;
 $plant->price = 25.50;
 ```
 
-### R09: Validation belongs in the model
-- There shouldn't be any validations done in the controller, only in the model. 
+#### RF09 — Validation belongs in Form RequestsRF09 — Validation belongs in Form Requests
+There should be no validation in the controller or the model. All validation must be in its own FormRequest class, one for each write operation.
+####Correct
 
-#### Correct
-```
-// Plant.php
-public static function validate(Request $request): void
+php// app/Http/Requests/Product/StoreProductRequest.php
+class StoreProductRequest extends FormRequest
 {
-    $request->validate([
-        'name' => 'required|string|max:255',
-        'type' => 'required|string|max:255',
-        'price' => 'required|numeric|min:0',
-        'caution' => 'nullable|string|max:255',
-        'description' => 'nullable|string',
-        'image' => 'nullable|string',
-    ]);
-}
-```
+    public function authorize(): bool
+    {
+        return true;
+    }
 
-#### Incorrect
+    public function rules(): array
+    {
+        return [
+            ‘name’        => [‘required’, ‘string’, ‘max:255’],
+            ‘price’       => [‘required’, ‘integer’, ‘min:0’],
+            ‘stock’       => [‘required’, ‘integer’, ‘min:0’],
+            'category_id' => [‘required’, ‘integer’, ‘exists:categories,id’],
+            ‘description’ => [‘nullable’, ‘string’, ‘max:500’],
+            ‘image’       => [‘nullable’, ‘string’],
+        ];
+    }
+}
+php// app/Http/Controllers/Admin/ProductController.php
+public function store(StoreProductRequest $request): RedirectResponse
+{
+    Product::create($request->validated());
+
+    return redirect()->route(‘admin.product.index’)
+        ->with(‘success’, __(‘product.created_successfully’));
+}
+
+####Incorrect
+
 ```
-// PlantController.php
+php// ProductController.php — direct validation in the controller
 public function store(Request $request): RedirectResponse
 {
-    Plant::validate($request);
+    $request->validate([
+        ‘name’  => ‘required|string|max:255’,
+        ‘price’ => ‘required|integer|min:0’,
+    ]);
 
-    $plant = new Plant();
-    $plant->setName($request->input('name'));
-    $plant->setType($request->input('type'));
-    $plant->setPrice((float) $request->input('price'));
-    $plant->setCaution($request->input('caution'));
-    $plant->setDescription($request->input('description'));
-    $plant->setImage($request->input('image'));
-    $plant->save();
+    $product = new Product();
+    $product
 
-    return redirect()->route('plant.index');
-}
+Translated with
 ```
 
 ### R10: Use of blade

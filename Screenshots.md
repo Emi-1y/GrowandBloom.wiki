@@ -1,6 +1,4 @@
 ## _Api evidence 1_
-
-***
 <img width="635" height="424" alt="Api evidence 1" src="https://github.com/user-attachments/assets/67330d65-2244-4b2c-bc8f-9b0533d8e279" />
 
 --- 

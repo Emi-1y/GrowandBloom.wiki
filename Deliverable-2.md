@@ -1,5 +1,3 @@
-## Deliverable 2
-
 ## Architecture Diagram 
 <img width="1200" height="1000" alt="Diagrama Arquitectura" src="https://github.com/user-attachments/assets/916386f9-582a-470f-bd51-fa2e0d836ca7" />
 

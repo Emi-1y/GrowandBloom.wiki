@@ -5,4 +5,5 @@ https://lucid.app/lucidchart/d5173e37-382c-4eed-a4e5-304a6ced8a16/edit?viewport_
 
 ## Class Diagram 
 <img width="1200" alt="Clase UML" src="https://github.com/user-attachments/assets/3ba12f23-175d-4546-8733-64c37f388373" />
+
 https://lucid.app/lucidchart/597d6a37-faea-4b69-b8b4-b09a11ad2bdc/edit?viewport_loc=10%2C16%2C2028%2C824%2CHWEp-vi-RSFO&invitationId=inv_43c174f0-1f60-4f1f-a68d-b1072b071856

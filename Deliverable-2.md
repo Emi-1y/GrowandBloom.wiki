@@ -11,11 +11,11 @@ https://lucid.app/lucidchart/597d6a37-faea-4b69-b8b4-b09a11ad2bdc/edit?viewport_
 ## APIs
 
 
-  API consumida — Orelia (comercio aliado)
+  **API consumida — Orelia (comercio aliado)**
 
   URL: http://34.67.107.26/api/pieces
+
   Método: GET
-  Autenticación: Ninguna
 
   Grow and Bloom consume la API del comercio aliado Orelia, una tienda de joyería. A través de esta integración se obtiene el catálogo completo de
   piezas disponibles y se muestra en la sección "De nuestra tienda aliada" dentro del sitio. Cada producto se presenta en una tarjeta con nombre,
@@ -25,11 +25,14 @@ https://lucid.app/lucidchart/597d6a37-faea-4b69-b8b4-b09a11ad2bdc/edit?viewport_
   Campos retornados por producto: id, name, description, price, type, image_url, stock, size, weight, view_url, collection.
 
   ---
-  API pública consumida — Tipo de cambio COP → USD
+  **API pública consumida — Tipo de cambio COP → USD**
 
   URL: https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/cop.json
+
   Método: GET
+
   Autenticación: Ninguna — API abierta y gratuita
+
   Proveedor: @fawazahmed0 vía JSDelivr CDN
 
   Grow and Bloom consume esta API para mostrar el precio aproximado en dólares estadounidenses (USD) junto al precio en pesos colombianos (COP) en
